@@ -1,0 +1,6 @@
+{
+  "name": "service-booking-admin-dashboard",
+  "sdk": "typescript",
+  "source": "ci",
+  "engineVersion": "v0.16.0"
+}

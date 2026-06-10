@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:./prisma/dev.db
+      - AUTH_SECRET=${AUTH_SECRET:-change-me-in-production}
+    volumes:
+      - db_data:/app/prisma
+    restart: unless-stopped
+
+volumes:
+  db_data:
