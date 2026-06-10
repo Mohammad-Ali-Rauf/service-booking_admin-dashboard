@@ -25,7 +25,7 @@ A compact MVP for appointment-based businesses. Manage bookings, clients, servic
 | Deployment | Docker, Docker Compose |
 | CI/CD | Dagger |
 
-SQLite is used by default — zero configuration, data lives in a single file. To migrate to PostgreSQL, update `prisma/schema.prisma` and the connection string.
+SQLite is used locally (zero config). In production on Vercel, the app uses [Turso](https://turso.tech) — a hosted edge SQLite database — automatically when `TURSO_DATABASE_URL` is set.
 
 ## Getting Started
 
@@ -70,6 +70,30 @@ docker compose up --build
 ```
 
 The SQLite database is persisted in a Docker volume.
+
+### Vercel Deployment (with Turso)
+
+1. Create a Turso database:
+   ```bash
+   turso db create service-bookings
+   turso db show service-bookings --url
+   turso db tokens create service-bookings
+   ```
+
+2. Set these environment variables in Vercel:
+   ```
+   TURSO_DATABASE_URL=libsql://your-db.turso.io
+   TURSO_AUTH_TOKEN=your-turso-auth-token
+   AUTH_SECRET=a-random-64-char-hex-string
+   ```
+
+3. Push the schema and seed the database:
+   ```bash
+   npx prisma db push
+   npx tsx src/scripts/seed.ts
+   ```
+
+4. Deploy to Vercel — the app will automatically use Turso when `TURSO_DATABASE_URL` is set.
 
 ### Dagger CI/CD
 
