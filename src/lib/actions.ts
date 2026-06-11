@@ -263,6 +263,9 @@ export async function deleteStaff(id: string) {
   if (!session?.user?.id || !isAdmin(session.user.role)) {
     throw new Error("Only admins can manage staff")
   }
+  if (id === session.user.id) {
+    throw new Error("You cannot delete your own account")
+  }
 
   await run(() => prisma.user.delete({ where: { id } }))
 

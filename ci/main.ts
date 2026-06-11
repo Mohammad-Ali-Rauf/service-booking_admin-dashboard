@@ -1,7 +1,8 @@
 import { dag, Directory, object, func } from "@dagger.io/dagger"
 
 @object()
-class ServiceBookingDashboard {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+class Ci {
   @func()
   async build(source: Directory): Promise<string> {
     const base = dag

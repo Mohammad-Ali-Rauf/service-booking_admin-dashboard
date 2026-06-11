@@ -6,7 +6,7 @@ const prisma = new PrismaClient()
 async function main() {
   const password = await hash("admin123", 12)
 
-  const admin = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: "admin@example.com" },
     update: {},
     create: {
@@ -17,7 +17,7 @@ async function main() {
     },
   })
 
-  const staff = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: "staff@example.com" },
     update: {},
     create: {

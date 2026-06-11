@@ -1,7 +1,12 @@
 import { NextRequest } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 export async function GET(request: NextRequest) {
+  const session = await auth()
+  if (!session?.user?.id) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 })
+  }
   const dateStr = request.nextUrl.searchParams.get("date")
   if (!dateStr) {
     return Response.json({ error: "date parameter is required" }, { status: 400 })
